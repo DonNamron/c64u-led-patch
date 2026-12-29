@@ -16,7 +16,7 @@
 #include "small_printf.h"
 #include <stdarg.h>
 
-#define PATCH_NAME            "LED PATCH VERSION 2"
+#define PATCH_NAME            "LED PATCH VERSION 2.1"
 #ifndef REQUIRED_FPGA_VERSION // the emulator test sets another
 #define REQUIRED_FPGA_VERSION 0x26 // "126"
 #endif

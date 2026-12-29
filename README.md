@@ -1,6 +1,6 @@
 # C64 Ultimate LED Patch
 
-By Don Namron · Version 2 · for official firmware **1.2.1** only
+By Don Namron · Version 2.1 · for official firmware **1.2.1** only
 
 Reactive keyboard light effects and a programmable power LED for the Commodore 64 Ultimate.
 
@@ -18,22 +18,22 @@ Every effect and setting is described in the [User Guide](USER_GUIDE.md).
 
 ## Install
 
-1. Download `LEDPatch121v2.ue2` from the Releases page and copy it to a USB stick.
+1. Download `LEDPatch121v21.ue2` from the Releases page and copy it to a USB stick.
 2. Save your work. Starting the patch restarts the machine.
-3. On the C64 Ultimate, open the menu > Disk File Browser > USB > `LEDPatch121v2.ue2` > Run Update, and choose Yes.
+3. On the C64 Ultimate, open the menu > Disk File Browser > USB > `LEDPatch121v21.ue2` > Run Update, and choose Yes.
 4. Open the menu > LED Lighting and set Mode to **Splash**.
 
 Start it again after every power-on. On any firmware other than official 1.2.1 it refuses to run.
 
-SHA-256 of `LEDPatch121v2.ue2`:
+SHA-256 of `LEDPatch121v21.ue2`:
 
 ```
-fe30c7340dbc1bc5a7118fa0769c029619dd81ec1f6b27fc0c20ef3d396df68a
+fba4353f727d02d987440c996d13840999c95a51f40efc482a1512bed167cbaf
 ```
 
 ## Status
 
-Version 2 has been tested on a real C64 Ultimate and passes its tests in an emulator. Known limits are at the end of the User Guide.
+Version 2.1 passes its tests in an emulator. Version 2 was tested on a real C64 Ultimate, and so was the 2.1 fix, in a build for another firmware version. Known limits are at the end of the User Guide.
 
 This is an unofficial community project. It is not made or supported by Commodore or Gideon's Logic. Use it at your own risk.
 

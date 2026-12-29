@@ -29,7 +29,7 @@ The patch is the firmware application of tag `c64u-1.2.1-official` with a few fi
    make -C target/u64ii/riscv/ledpatch
    ```
 
-   The result, `result/ledpatch.app`, is the `.ue2` file. Rename it to `LEDPatch121v2.ue2`.
+   The result, `result/ledpatch.app`, is the `.ue2` file. Rename it to `LEDPatch121v21.ue2`.
 
 ## Tests
 

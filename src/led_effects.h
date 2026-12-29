@@ -1708,13 +1708,14 @@ public:
 
         // The lit keyboard is below everything. A show makes way for music, a lit key effect dims under Stage Lights.
         static struct fx_rgb surface[FX_KEYS];
-        bool lit = on_surface(s->key_effect) || music_ink(s);
+        // Music Ink brings its own surface, which is there only while music plays.
+        bool always = on_surface(s->key_effect), lit = always || (music_ink(s) && music_on);
         if (lit) draw_surface(surface, s);
         uint32_t dim = !s->sid ? 256 : (s->sid_style == FX_SID_LIGHTS) ? 256u - ((music_on * 3u) >> 2) : (s->sid_style == FX_SID_INK) ? 256u - music_on : 256;
 
         for (int i = 0; i < FX_KEYS; i++) { // flames and idle show
             struct fx_rgb c = dark;
-            if (lit) c = music_ink(s) ? surface[i] : fx_mix(dark, surface[i], dim);
+            if (lit) c = !always ? fx_mix(dark, surface[i], music_on) : music_ink(s) ? surface[i] : fx_mix(dark, surface[i], dim);
             if (s->key_effect == FX_KEY_SPEED) {
                 struct fx_rgb hot = fx_heat(flame[fx_position[i].y >> 3][fx_position[i].x >> 3]);
                 if (lit) brighter(&c, hot, 255); else c = hot;

@@ -759,7 +759,7 @@ volatile uint8_t led_printer_busy = 0, led_printer_seen = 0;
 void
 MpsPrinter::ActivityLedOn(void)
 """)
-sub("rebuild/gitinfo.h", '#define APP_VERSION_TAG    "1.2.1"', '#define APP_VERSION_TAG    "1.2.1-ledv2"')
+sub("rebuild/gitinfo.h", '#define APP_VERSION_TAG    "1.2.1"', '#define APP_VERSION_TAG    "1.2.1-ledv2.1"')
 
 for name, text in files.items():
     (tree / name).write_bytes(text.encode("latin-1"))

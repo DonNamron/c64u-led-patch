@@ -1,14 +1,14 @@
 # C64 Ultimate LED Patch: User Guide
 
-By Don Namron · Version 2, for firmware 1.2.1 · 2026-12-28
+By Don Namron · Version 2.1, for firmware 1.2.1 · 2026-12-29
 
 The patch adds keyboard light effects and a programmable power LED to a C64 Ultimate running official firmware 1.2.1. It runs from memory only: nothing is flashed, and switching the machine off removes it.
 
 ## Start and stop
 
 1. Save your work. Starting the patch restarts the machine, and the running C64 program is lost.
-2. Open the menu, then Disk File Browser > USB > `LEDPatch121v2.ue2` > Run Update.
-3. Check that the start screen says **LED PATCH VERSION 2** and “Firmware: official 1.2.1”, then choose Yes.
+2. Open the menu, then Disk File Browser > USB > `LEDPatch121v21.ue2` > Run Update.
+3. Check that the start screen says **LED PATCH VERSION 2.1** and “Firmware: official 1.2.1”, then choose Yes.
 4. Open the menu > LED Lighting. Under Keyboard Lights, set **Mode** to **Splash**.
 
 Start it again after every power-on. On any other firmware it refuses and restarts the machine.
@@ -146,7 +146,7 @@ With Music Ink, Main Color gives each voice its own color, different from the su
 | --- | --- | --- |
 | Splashes | Every note makes a splash | Effect Radius |
 | Stage Lights | Each voice is a soft pool of light that swells with its loudness, drifts, and mixes with the others. A running Key Effect dims under it | None |
-| Music Ink | The keyboard stays lit and every note drops ink into it. Louder notes make bigger drops | Surface, Effect Radius, Persistence |
+| Music Ink | While music plays, the keyboard lights up like metal and every note drops ink into it. Louder notes make bigger drops. Without music it changes nothing | Surface, Effect Radius, Persistence |
 
 - **Two SIDs:** with Stage Lights and Music Ink, a second UltiSID that plays something of its own gets half of the keyboard.
 - **Music Detect:** it is greyed out and does not take over while SID Notes is on.

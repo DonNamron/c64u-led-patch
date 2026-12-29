@@ -58,6 +58,7 @@ with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 8) as ex:
     for e in LIT: J["lit", e] = sub("lit" + e[:3], ["wait 19000"] + sample(3, 100) + ["hold g", "wait 700", "leds json", "release g", "wait 300", "leds json", "wait 6000", "leds json"], Splash_Key_Effect=e, Splash_Radius=3, Splash_Persistence="1 Second")
     for m in ("Gold", "Copper", "Steel", "Titanium", "Oil Slick"): J["metal", m] = sub("metal" + m[:3], ["wait 19000", "leds json"], Splash_Key_Effect="Ink (R)", Splash_Surface=m)
     J["music ink"] = sub("mink", SID + sample(60, 60), Splash_SID_Notes="RGB", Splash_SID_Style="Music Ink", Splash_Key_Effect="Off", Splash_Radius=3)
+    for e in ("Splash (R)", "Supernova (R)", "Water (R)", "Lightning (R)", "Phosphor (R)", "Typing Speed (R)", "Ink (R)", "Off"): J["quiet", e] = sub("quiet" + e[:4], ["wait 19000"] + sample(3, 200), Splash_SID_Notes="Neon", Splash_SID_Style="Music Ink", Splash_Key_Effect=e, Fixed_Color="White")
     TWO = [x.replace("2 fori=1to200:next:goto1", "2 poke54322,17:fori=1to200:next:poke54322,16:goto1") for x in SID]; at = TWO.index("key return"); TWO[at + 2:at + 2] = ["type poke54324,240", "wait 700", "key return", "wait 700"]
     for n, scr in (("one SID", SID), ("two SIDs", TWO)): J["lights", n] = sub("lights" + n[:3], scr + sample(60, 60), more="[SID Addressing]\nUltiSID 2 Address=$D420\n", Splash_SID_Notes="RGB", Splash_SID_Style="Stage Lights", Splash_Key_Effect="Off")
     for k in (6, 31): J["dim", k] = sub(f"dim{k}", go + ["screen", "key return"] + sample(100, 90), ["--usb-dir", f"{(st := Path(f'w/fd_{k}')).mkdir(parents=True, exist_ok=True) or (st / 'tracks.d64').write_bytes(disk('d64')) and st},ro", "--usb-dir-work", f"w/fe_{k}"], flash="roms.bin", Splash_Key_Effect="Matrix Rain", Splash_Drive_Tracker="Drive A", Strip_Intensity=k)
@@ -92,6 +93,8 @@ for e in LIT:
     say(all(len(lit(g, 40)) == 70 for g in f) and hue(f[3][30]) != hue(f[2][30]) and hue(f[3][29 if e[0] != "S" else 27]) != hue(f[2][29]), e, "G at rest", f[2][30], "held", f[3][30], "two and three keys away", f[3][28], f[3][27], "6 s later", f[5][30])
 print("surfaces, darkest to brightest key:", *(f"{k[1]} {min(f[0], key=sum)} {max(f[0], key=sum)}" for k, f in F.items() if k[0] == "metal"))
 say(len({str(f[0]) for k, f in F.items() if k[0] == "metal"}) == 5 and all(len(lit(f[0], 30)) == 70 for k, f in F.items() if k[0] == "metal"), "Surface: five different ones, all keys lit")
+for k, f in F.items():
+    if k[0] == "quiet": say(all(len(lit(g, 0)) == (70 if k[1] == "Ink (R)" else 0) for g in f), "Music Ink without music,", k[1], "keys lit", [len(lit(g, 0)) for g in f])
 f = F["music ink"]; say(all(len(lit(g, 40)) == 70 for g in f) and any(g[i][0] > 2 * g[i][2] for g in f for i in range(5, 70)), "Music Ink: lit, reddest key", max((g[i] for g in f for i in range(70)), key=lambda c: c[0] - c[2]))
 for n in ("one SID", "two SIDs"):
     f = F["lights", n]; col = {ch: [round(sum(g[i][ch] * i_x for i_x, i in enumerate(list(range(37, 53)))) / max(1, sum(g[i][ch] for i in range(37, 53))), 1) for g in f if sum(g[i][ch] for i in range(37, 53)) > 200] for ch in (0, 1)}
