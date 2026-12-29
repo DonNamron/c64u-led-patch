@@ -33,7 +33,7 @@ fe30c7340dbc1bc5a7118fa0769c029619dd81ec1f6b27fc0c20ef3d396df68a
 
 ## Status
 
-Version 2 passes its tests in an emulator. It has not been confirmed on a real C64 Ultimate yet. Known limits are at the end of the User Guide.
+Version 2 has been tested on a real C64 Ultimate and passes its tests in an emulator. Known limits are at the end of the User Guide.
 
 This is an unofficial community project. It is not made or supported by Commodore or Gideon's Logic. Use it at your own risk.
 
